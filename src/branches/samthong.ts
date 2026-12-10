@@ -30,6 +30,8 @@ export const samthongBranch: BranchConfig = {
 
   excludedCustomers: [
     { customerCode: "ST57039", customerName: "ATA ปิโตรเลียม", reason: "เป็นลูกค้าของพนักงานขับรถมิเตอร์ ไม่ใช่ลูกค้าของเซลล์การตลาด" },
+    { customerCode: "4041002", customerName: "เค.ซี ปโตรเลียม 2006", reason: "เป็นลูกค้าในเครือ (เค.ซี.) ไม่คิดค่าคอมการตลาด" },
+    { customerCode: "4041004", customerName: "เค.ซี.จี ปโตรเลียม", reason: "เป็นลูกค้าในเครือ (เค.ซี.) ไม่คิดค่าคอมการตลาด" },
   ],
 
   standingNotes: [
