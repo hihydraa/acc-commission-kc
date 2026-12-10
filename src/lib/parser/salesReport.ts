@@ -178,7 +178,13 @@ export function parseSalesReportText(text: string): ParsedSalesReport {
       const qty = parseThaiNumber(rest[0]);
       const saleValue = parseThaiNumber(rest[1]);
       const cost = parseThaiNumber(rest[2]);
-      const customerCode = rest[3] ?? "";
+      // The หมายเหตุ column sits BETWEEN cost and the customer code. The report
+      // prints "***" there for lines whose net sales are below cost (its own
+      // footer says so), which previously got read as the customer code —
+      // every such line landed under a fake "***" customer (real codes were
+      // e.g. 4041002 / KCL680317). Skip the marker; the code is the next token.
+      const codeIdx = /^\*+$/.test(rest[3] ?? "") ? 4 : 3;
+      const customerCode = rest[codeIdx] ?? "";
 
       // Scan for the repeated-quantity column (qty2). An inserted
       // annotation token between customer code and qty2 — e.g.
@@ -190,7 +196,7 @@ export function parseSalesReportText(text: string): ParsedSalesReport {
       // misread as qty2.
       let qty2 = NaN;
       const annotationTokens: string[] = [];
-      for (let j = 4; j < rest.length; j++) {
+      for (let j = codeIdx + 1; j < rest.length; j++) {
         if (isDecimalToken(rest[j])) {
           qty2 = parseThaiNumber(rest[j]);
           break;
